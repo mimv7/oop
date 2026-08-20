@@ -37,13 +37,20 @@ class Test_1():
             f"Ожидался URL {url_inventory}, но открылся {get_url_inventory}"
         print('ok')
 
-        select_product = WebDriverWait(driver,30).until(EC.element_to_be_clickable(('xpath', '//button[@id="add-to-cart-sauce-labs-backpack"]')))
+        select_product = WebDriverWait(driver,30).until(EC.element_to_be_clickable(('xpath', '//span[@class="title"]')))
         select_product.click()
         print('select product')
 
-        shopping_cart_container = WebDriverWait(driver,30).until(EC.element_to_be_clickable(('xpath', '//div[@id="shopping_cart_container"]')))
+        shopping_cart_container = WebDriverWait(driver,30).until(EC.element_to_be_clickable(('xpath', '//*[@id="header_container"]')))
         shopping_cart_container.click()
-        print('click shopping_cart_container')
+        print('click shopping cart')
+
+        success_test = WebDriverWait(driver,30).until(EC.element_to_be_clickable(('xpath', '//span[@class="title"]')))
+        value_success_test =success_test.text
+        print(value_success_test)
+
+        assert  value_success_test == 'Products'
+        print('test success!!!')
 #WebDriverWait(driver,30).until(EC.element_to_be_clickable(('id', 'login-button')))
 
 test = Test_1()
